@@ -92,7 +92,7 @@ Sub-groups (all [org]):
 
 ## drift [org][ws]
 
-- `drift config` — `get [--include-stats]` · `set --config-id <id> [--frequency <UNMONITORED|HOURLY|DAILY|WEEKLY|MONTHLY|MANUAL>] [--enabled] [--body]` · `sync-cloud --config-id <id> --integration-id <id> [...]` (replaces the synced set — omitting `--integration-id` clears it) · `sync-repos --config-id <id> --repo-id <id> [...]`
+- `drift config` — `get [--include-stats]` · `set --config-id <id> [--frequency <UNMONITORED|HOURLY|DAILY|WEEKLY|MONTHLY|MANUAL>] [--enabled] [--body]` · `sync-cloud --config-id <id> --integration-id <id> [...]` (the supplied IDs replace the synced set) · `sync-repos --config-id <id> --repo-id <id> [...]`
 - `drift scans` — `list [--latest]` · `get --scan-id <id>` · `create [--trigger-type <MANUAL|SCHEDULED|WEBHOOK>] [--repo-id ...]` · `update --scan-id <id> --status <QUEUED|PENDING|RUNNING|COMPLETED|FAILED|CANCELLED|TIMEOUT>` · `delete --scan-id <id>` **DESTRUCTIVE**
 - `drift findings` — `list [--limit] [--offset] [--severity ...] [--status ...] [--scan-id] [--sort-by] [--sort-order]` · `get --finding-id <id>` · `delete --finding-id <id>` **DESTRUCTIVE** · `remediate --finding-id <id>` · `remediate-all (--finding-id ... | --file findings.json)` (file shape: `{"findingIds": [...]}`)
 
@@ -154,8 +154,8 @@ Sub-groups (all [org]):
 
 | Command | Description | Flags |
 | --- | --- | --- |
-| `agent [message]` | Open the active agent session (interactive REPL — avoid in scripts) | `--session`, `--agent <slug>`, `--repo` (array, `owner/name@branch`), `--cloud-integration` (array), `--doc-integration` (array), `--context-file` (array, `target=local` or `local`), `--env KEY=VALUE` (array) |
-| `agent run [prompt]` | Start a new agent session | same context flags plus `--watch` |
+| `agent [message]` | Open the active agent session (interactive REPL — avoid in scripts) | `--session`, `--agent <slug>`, `--repo` (array, `owner/name@branch`), `--cloud-integration` (array), `--doc-integration` (array), `--context-file` (array, `target=local` or `local`) |
+| `agent run [prompt]` | Start a new agent session | same supported context flags plus `--watch`; legacy `--env` is rejected |
 | `agent send <session> [message]` | Send message to a session | `--agent`, `--watch` |
 | `agent watch <session>` | Stream live session output (SSE) | — |
 | `agent current` / `switch <session>` / `clear` | Manage the active-session pointer per org | — |

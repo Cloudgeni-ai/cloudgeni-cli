@@ -14,13 +14,17 @@ cloudgeni --version || curl -fsSL https://github.com/Cloudgeni-ai/cloudgeni-cli/
 cloudgeni auth status --json
 ```
 
-If not authenticated, ask the user to run `cloudgeni auth login` (interactive OAuth/browser), or use a token non-interactively:
+If not authenticated, ask the user to create an organization API key in Cloudgeni and run `cloudgeni auth login`, or use the key non-interactively:
 
 ```bash
-cloudgeni auth token set --token "$CLOUDGENI_TOKEN"      # persists to ~/.cloudgeni/auth.json
+cloudgeni auth login --key "$CLOUDGENI_API_KEY"          # persists to ~/.cloudgeni/auth.json
 # or per-invocation, no persistence:
-CLOUDGENI_TOKEN=... cloudgeni org list --json
+CLOUDGENI_API_KEY=... cloudgeni org list --json
 ```
+
+Bearer and OAuth tokens remain explicit compatibility paths. Pass them with
+`--method token --token ...` or `--method oauth --token ...`; never pass a
+`cgk_...` API key through `--token`.
 
 Credential precedence: `--token` flag > `CLOUDGENI_TOKEN` env (Bearer) > `CLOUDGENI_API_KEY` env (`cgk_...` API key) > `~/.cloudgeni/auth.json`.
 
@@ -81,7 +85,7 @@ cloudgeni agent sessions get --json --org <org> --session <session_id>
 cloudgeni agent current / switch <session_id> / clear
 ```
 
-`agent run` accepts `--context-file target=local` (upload files into the session) and `--env KEY=VALUE`. If a session write fails with `LEGACY_SESSION_READ_ONLY` (409), the pointed-to session predates the current session backend — run `cloudgeni agent clear` and start a new session.
+`agent run` accepts `--context-file target=local` to upload files into the session. It rejects legacy `--env KEY=VALUE`; use connected integrations or managed credentials instead. When a target session predates the current runtime and is read-only, current CLI releases automatically continue it into a new session and resend the message. If automatic continuation itself fails, follow the returned error hint or run `cloudgeni agent clear` and start a new session.
 
 ## Config
 

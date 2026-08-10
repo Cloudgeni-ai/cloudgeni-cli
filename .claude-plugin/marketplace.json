@@ -11,7 +11,7 @@
       "name": "cloudgeni-cli",
       "source": "./",
       "description": "Use the Cloudgeni CLI to manage organizations, integrations, cloud resources, drift scans, policies, and background agents from coding agents",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "author": {
         "name": "Cloudgeni"
       }

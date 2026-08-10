@@ -39,7 +39,7 @@ Run `cloudgeni <command> --help` for the full list of subcommands and flags.
 
 ## Agent skills (Claude Code, Codex)
 
-This repository ships an [agent skill](https://code.claude.com/docs/en/skills) that teaches coding agents how to drive the Cloudgeni CLI — see [`skills/cloudgeni-cli/`](skills/cloudgeni-cli/).
+This repository ships an agent skill that teaches coding agents how to drive the Cloudgeni CLI — see [`skills/cloudgeni-cli/`](skills/cloudgeni-cli/). The skill follows the format supported by [Claude Code](https://code.claude.com/docs/en/skills) and [Codex](https://developers.openai.com/codex/skills).
 
 ### Claude Code
 
@@ -60,12 +60,12 @@ cp -r /tmp/cloudgeni-cli-skill/skills/cloudgeni-cli ~/.claude/skills/
 
 ### Codex
 
-Copy the skill into `~/.codex/skills/` (user scope) or `.codex/skills/` (project scope):
+Copy the skill into `~/.agents/skills/` (user scope) or `.agents/skills/` (project scope):
 
 ```bash
 git clone --depth 1 https://github.com/Cloudgeni-ai/cloudgeni-cli /tmp/cloudgeni-cli-skill
-mkdir -p ~/.codex/skills
-cp -r /tmp/cloudgeni-cli-skill/skills/cloudgeni-cli ~/.codex/skills/
+mkdir -p ~/.agents/skills
+cp -r /tmp/cloudgeni-cli-skill/skills/cloudgeni-cli ~/.agents/skills/
 ```
 
 Codex picks the skill up automatically when a task matches its description, or invoke it explicitly with `$cloudgeni-cli`.
