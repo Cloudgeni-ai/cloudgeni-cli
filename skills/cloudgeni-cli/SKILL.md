@@ -26,7 +26,7 @@ Credential precedence: `--token` flag > `CLOUDGENI_TOKEN` env (Bearer) > `CLOUDG
 
 ## Rules for agent (scripted) use
 
-1. **Always pass `--json`.** It forces machine-readable output AND non-interactive mode, and suppresses update banners. Without it, missing flags trigger interactive prompts that will hang a non-TTY session.
+1. **Always pass `--json`.** It forces machine-readable output AND non-interactive mode, and suppresses update banners. Without it, missing flags trigger interactive prompts that will hang a non-TTY session. Exception: `agent watch`, `agent run --watch`, and `agent send --watch` reject `--json` with a `VALIDATION_ERROR` — run them with `--non-interactive` instead, or drop `--watch` to get a JSON response. (`system stream connect` streams raw SSE; pass `--follow=false` for a JSON response.)
 2. **Pass every required flag explicitly.** In JSON mode any missing required flag is an immediate `VALIDATION_ERROR` instead of a prompt.
 3. **Scope explicitly**: most commands take `--org <id|slug>`; workspace-scoped ones also take `--workspace <id|slug>`. Resolve once via `cloudgeni org list --json`, or set a default: `cloudgeni org use <org>` (persists `defaultOrgId`).
 4. **Destructive commands require `--yes`** (`-y`): all `delete` subcommands, `org users remove`, `pipeline runs cancel`, `agent sessions cancel`. Never pass `--yes` unless the user asked for the deletion.
@@ -65,8 +65,11 @@ Three different "defaults" — don't confuse them:
 ## Background AI DevOps agents
 
 ```bash
-# Start a session with a prompt (returns session id; --watch streams output)
-cloudgeni agent run "audit our storage accounts for public access" --json --org <org> --repo owner/name@main --watch
+# Start a session with a prompt; --json (without --watch) returns the session id
+cloudgeni agent run "audit our storage accounts for public access" --json --org <org> --repo owner/name@main
+
+# Or stream live output instead (--watch is incompatible with --json)
+cloudgeni agent run "audit our storage accounts for public access" --non-interactive --org <org> --repo owner/name@main --watch
 
 # Send a follow-up / watch an existing session
 cloudgeni agent send <session_id> "also check firewall rules" --watch

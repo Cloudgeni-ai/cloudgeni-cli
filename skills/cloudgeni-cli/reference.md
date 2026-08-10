@@ -90,9 +90,9 @@ Sub-groups (all [org]):
 - `repo static-analysis` — `list --repo <r> [--current] [--limit] [--offset] [--include-deleted]` · `get --sa-id <id>` · `create --repo <r> [--analysis-engine checkov] [--excluded-path ...]` · `cancel --sa-id <id>`
 - `repo static-analysis findings` — `list --repo <r> --sa-id <id> [--limit] [--offset] [--search] [--severity ...] [--status ...] [--check-id] [--file-path] [--result <PASSED|FAILED|SKIPPED>] [--sort-by] [--sort-order]` · `get --finding-id <id>` · `update --finding-id <id> --status <s>` · `delete --finding-id <id>` **DESTRUCTIVE**
 
-## drift [org]
+## drift [org][ws]
 
-- `drift config` — `get [--include-stats]` · `set [--config-id] [--frequency <UNMONITORED|HOURLY|DAILY|WEEKLY|MONTHLY|MANUAL>] [--enabled] [--body]` · `sync-cloud [--integration-id ...]` · `sync-repos [--repo-id ...]`
+- `drift config` — `get [--include-stats]` · `set --config-id <id> [--frequency <UNMONITORED|HOURLY|DAILY|WEEKLY|MONTHLY|MANUAL>] [--enabled] [--body]` · `sync-cloud --config-id <id> --integration-id <id> [...]` (replaces the synced set — omitting `--integration-id` clears it) · `sync-repos --config-id <id> --repo-id <id> [...]`
 - `drift scans` — `list [--latest]` · `get --scan-id <id>` · `create [--trigger-type <MANUAL|SCHEDULED|WEBHOOK>] [--repo-id ...]` · `update --scan-id <id> --status <QUEUED|PENDING|RUNNING|COMPLETED|FAILED|CANCELLED|TIMEOUT>` · `delete --scan-id <id>` **DESTRUCTIVE**
 - `drift findings` — `list [--limit] [--offset] [--severity ...] [--status ...] [--scan-id] [--sort-by] [--sort-order]` · `get --finding-id <id>` · `delete --finding-id <id>` **DESTRUCTIVE** · `remediate --finding-id <id>` · `remediate-all (--finding-id ... | --file findings.json)` (file shape: `{"findingIds": [...]}`)
 
@@ -182,7 +182,7 @@ Sub-groups (all [org]):
 
 ## system
 
-`system version` (unauthenticated CLI-vs-API version check) · `system health check|live|ready` · `system stream connect --channel <c> --token <stream-token> --org <o> [--follow]` (this `--token` is a stream token, not the global bearer override) · `system stream stats` · `system onboarding-definitions list`
+`system version` (unauthenticated CLI-vs-API version check) · `system health check|live|ready` · `system stream connect --channel <c> --token <stream-token> --org <o> [--follow]` (this `--token` is a stream token, not the global bearer override; `--follow` defaults to true and streams raw SSE — pass `--follow=false` for a JSON connect check) · `system stream stats` · `system onboarding-definitions list`
 
 ## email
 
